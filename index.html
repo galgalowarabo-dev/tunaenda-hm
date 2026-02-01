@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Tunaenda Home?</title>
+
+<style>
+body {
+margin: 0;
+padding: 60px 20px;
+display: flex;
+flex-direction: column;
+align-items: center;
+font-family: Arial, sans-serif;
+background: linear-gradient(135deg, #434343, #000000);
+color: white;
+overflow: hidden;
+}
+
+h1 {
+text-align: center;
+margin-bottom: 60px;
+font-size: 1.8em;
+}
+
+.buttons-container {
+display: flex;
+justify-content: center;
+align-items: center;
+gap: 50px;
+width: 100%;
+max-width: 400px;
+position: relative;
+}
+
+button {
+padding: 15px 40px;
+font-size: 1.3em;
+border: none;
+border-radius: 12px;
+cursor: pointer;
+font-weight: bold;
+box-shadow: 0 5px 10px rgba(0,0,0,0.4);
+transition: 0.2s ease;
+position: relative;
+}
+
+#yesBtn {
+background-color: #00c853;
+color: white;
+}
+
+#noBtn {
+background-color: #d50000;
+color: white;
+}
+
+#reaction {
+margin-top: 30px;
+max-width: 90%;
+border-radius: 12px;
+display: none;
+}
+</style>
+</head>
+
+<body>
+
+<h1>Tunaenda home pamoja? 😌</h1>
+
+<div class="buttons-container">
+<button id="yesBtn">Yes</button>
+<button id="noBtn">No</button>
+</div>
+
+<!-- Disappointed reaction GIF -->
+<img id="reaction" src="https://media.giphy.com/media/ISOckXUybVfQ4/giphy.gif" alt="Disappointed">
+
+<script>
+const yesBtn = document.getElementById('yesBtn');
+const noBtn = document.getElementById('noBtn');
+const reaction = document.getElementById('reaction');
+const container = document.querySelector('.buttons-container');
+
+// YES runs away
+yesBtn.addEventListener('touchstart', function(e) {
+const btnWidth = yesBtn.offsetWidth;
+const btnHeight = yesBtn.offsetHeight;
+
+const containerRect = container.getBoundingClientRect();
+const padding = 5;
+
+const maxX = containerRect.width - btnWidth - padding;
+const maxY = window.innerHeight - btnHeight - containerRect.top - padding;
+
+const randomX = Math.random() * maxX;
+const randomY = Math.random() * maxY;
+
+yesBtn.style.position = 'absolute';
+yesBtn.style.left = randomX + 'px';
+yesBtn.style.top = randomY + 'px';
+yesBtn.style.transform = `rotate(${Math.random()*40-20}deg)`;
+
+e.preventDefault();
+});
+
+// NO pressed = sadness
+noBtn.addEventListener('click', () => {
+reaction.style.display = 'block';
+noBtn.disabled = true;
+});
+</script>
+
+</body>
+</html>
